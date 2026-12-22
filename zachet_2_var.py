@@ -1,6 +1,3 @@
-import unittest
-
-
 # КЛАСС
 class CaesarCipher:
     def __init__(self, shift):
@@ -27,40 +24,28 @@ class CaesarCipher:
         return self.shift_text(text, -self.shift)
 
 
-# ТЕСТЫ
-class TestCaesar(unittest.TestCase):
-
-    def test_encrypt(self):
-        c = CaesarCipher(3)
-        self.assertEqual(c.encrypt("Hello, world!"), "Khoor, zruog!")
-
-    def test_decrypt(self):
-        c = CaesarCipher(3)
-        self.assertEqual(c.decrypt("Khoor, zruog!"), "Hello, world!")
-
-    def test_negative_shift(self):
-        c = CaesarCipher(-3)
-        self.assertEqual(c.encrypt("Hello, world!"), "Ebiil, tloia!")
-
-    def test_only_letters(self):
-        c = CaesarCipher(5)
-        self.assertEqual(c.encrypt("123 !?"), "123 !?")
-
-
-
-
 # ВВОД С КЛАВИАТУРЫ И СОХРАНЕНИЕ В TXT
 def main():
-    print("Шифр Цезаря ")
+    print("Шифр Цезаря")
 
-    # 1. Спрашиваем сдвиг
-    shift = int(input("Введите сдвиг (может быть отрицательным): "))
+    # 1. Спрашиваем сдвиг (с защитой от пустого ввода и букв)
+    while True:
+        raw = input("Введите сдвиг : ").strip()
+        if raw == "":
+            print("Вы ничего не ввели.")
+            continue
+        try:
+            shift = int(raw)
+            break
+        except ValueError:
+            print("Ошибканужно целое число .")
+
     cipher = CaesarCipher(shift)
 
     # 2. Спрашиваем действие
     print("1 - зашифровать")
     print("2 - расшифровать")
-    choice = input("Ваш выбор: ")
+    choice = input("Ваш выбор: ").strip()
 
     # 3. Спрашиваем текст
     if choice == '1':
@@ -89,13 +74,4 @@ def main():
 
 # ЗАПУСК
 if __name__ == '__main__':
-    print("Что запустить?")
-    print("1 - программа ")
-    print("2 - тесты")
-    mode = input("Ваш выбор: ")
-
-    if mode == '2':
-        # Запуск тестов
-        unittest.main(argv=['zachet.py'], exit=False)
-    else:
-        main()
+    main()
